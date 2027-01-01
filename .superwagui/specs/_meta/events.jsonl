@@ -1,0 +1,72 @@
+{"at":"2027-01-01T07:20:09.847Z","specId":"game.core.tick-loop","action":"create","by":"agent (design binding)","note":"bound from design doc 2027-01-01-greenfield-2222-design.md"}
+{"at":"2027-01-01T07:20:09.851Z","specId":"player.control.drag-move","action":"create","by":"agent (design binding)","note":"bound from design doc 2027-01-01-greenfield-2222-design.md"}
+{"at":"2027-01-01T07:20:09.855Z","specId":"player.fire.autofire","action":"create","by":"agent (design binding)","note":"bound from design doc 2027-01-01-greenfield-2222-design.md"}
+{"at":"2027-01-01T07:20:09.858Z","specId":"weapon.laser.focus","action":"create","by":"agent (design binding)","note":"bound from design doc 2027-01-01-greenfield-2222-design.md"}
+{"at":"2027-01-01T07:20:09.861Z","specId":"weapon.spread.pattern","action":"create","by":"agent (design binding)","note":"bound from design doc 2027-01-01-greenfield-2222-design.md"}
+{"at":"2027-01-01T07:20:09.864Z","specId":"weapon.pierce.railgun","action":"create","by":"agent (design binding)","note":"bound from design doc 2027-01-01-greenfield-2222-design.md"}
+{"at":"2027-01-01T07:20:09.867Z","specId":"weapon.upgrade.levels","action":"create","by":"agent (design binding)","note":"bound from design doc 2027-01-01-greenfield-2222-design.md"}
+{"at":"2027-01-01T07:20:09.870Z","specId":"wingman.follow-fire","action":"create","by":"agent (design binding)","note":"bound from design doc 2027-01-01-greenfield-2222-design.md"}
+{"at":"2027-01-01T07:20:09.874Z","specId":"equipment.loadout-ui","action":"create","by":"agent (design binding)","note":"bound from design doc 2027-01-01-greenfield-2222-design.md"}
+{"at":"2027-01-01T07:20:09.877Z","specId":"enemy.waves.spawn","action":"create","by":"agent (design binding)","note":"bound from design doc 2027-01-01-greenfield-2222-design.md"}
+{"at":"2027-01-01T07:20:09.880Z","specId":"enemy.drop-table","action":"create","by":"agent (design binding)","note":"bound from design doc 2027-01-01-greenfield-2222-design.md"}
+{"at":"2027-01-01T07:20:09.883Z","specId":"player.damage.invuln","action":"create","by":"agent (design binding)","note":"bound from design doc 2027-01-01-greenfield-2222-design.md"}
+{"at":"2027-01-01T07:20:09.886Z","specId":"boss.phase-two","action":"create","by":"agent (design binding)","note":"bound from design doc 2027-01-01-greenfield-2222-design.md"}
+{"at":"2027-01-01T07:20:09.889Z","specId":"bomb.screen-clear","action":"create","by":"agent (design binding)","note":"bound from design doc 2027-01-01-greenfield-2222-design.md"}
+{"at":"2027-01-01T07:20:09.891Z","specId":"shield.absorb","action":"create","by":"agent (design binding)","note":"bound from design doc 2027-01-01-greenfield-2222-design.md"}
+{"at":"2027-01-01T07:20:09.894Z","specId":"combo.score-bonus","action":"create","by":"agent (design binding)","note":"bound from design doc 2027-01-01-greenfield-2222-design.md"}
+{"at":"2027-01-01T07:20:09.897Z","specId":"endless.difficulty-ramp","action":"create","by":"agent (design binding)","note":"bound from design doc 2027-01-01-greenfield-2222-design.md"}
+{"at":"2027-01-01T07:20:09.899Z","specId":"audio.bgm-variants","action":"create","by":"agent (design binding)","note":"bound from design doc 2027-01-01-greenfield-2222-design.md"}
+{"at":"2027-01-01T07:20:09.902Z","specId":"audio.sfx-and-mixing","action":"create","by":"agent (design binding)","note":"bound from design doc 2027-01-01-greenfield-2222-design.md"}
+{"at":"2027-01-01T07:20:09.904Z","specId":"pooling.recycle","action":"create","by":"agent (design binding)","note":"bound from design doc 2027-01-01-greenfield-2222-design.md"}
+{"at":"2027-01-01T07:20:09.907Z","specId":"state.scene-flow","action":"create","by":"agent (design binding)","note":"bound from design doc 2027-01-01-greenfield-2222-design.md"}
+{"at":"2027-01-01T07:20:09.909Z","specId":"hud.display","action":"create","by":"agent (design binding)","note":"bound from design doc 2027-01-01-greenfield-2222-design.md"}
+{"at":"2027-01-01T07:20:09.912Z","specId":"fx.explosion-particles","action":"create","by":"agent (design binding)","note":"bound from design doc 2027-01-01-greenfield-2222-design.md"}
+{"at":"2027-01-01T07:20:09.914Z","specId":"bg.parallax-scroll","action":"create","by":"agent (design binding)","note":"bound from design doc 2027-01-01-greenfield-2222-design.md"}
+{"at":"2027-01-01T08:08:18.571Z","specId":"audio.bgm-variants","action":"update","by":"agent (citation binding)","note":"bind code citations for verify gate","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:08:18.582Z","specId":"audio.sfx-and-mixing","action":"update","by":"agent (citation binding)","note":"bind code citations for verify gate","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:08:18.590Z","specId":"bg.parallax-scroll","action":"update","by":"agent (citation binding)","note":"bind code citations for verify gate","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:08:18.597Z","specId":"bomb.screen-clear","action":"update","by":"agent (citation binding)","note":"bind code citations for verify gate","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:08:18.603Z","specId":"boss.phase-two","action":"update","by":"agent (citation binding)","note":"bind code citations for verify gate","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:08:18.610Z","specId":"combo.score-bonus","action":"update","by":"agent (citation binding)","note":"bind code citations for verify gate","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:08:18.615Z","specId":"endless.difficulty-ramp","action":"update","by":"agent (citation binding)","note":"bind code citations for verify gate","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:08:18.621Z","specId":"enemy.drop-table","action":"update","by":"agent (citation binding)","note":"bind code citations for verify gate","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:08:18.626Z","specId":"enemy.waves.spawn","action":"update","by":"agent (citation binding)","note":"bind code citations for verify gate","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:08:18.632Z","specId":"equipment.loadout-ui","action":"update","by":"agent (citation binding)","note":"bind code citations for verify gate","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:08:18.638Z","specId":"fx.explosion-particles","action":"update","by":"agent (citation binding)","note":"bind code citations for verify gate","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:08:18.644Z","specId":"game.core.tick-loop","action":"update","by":"agent (citation binding)","note":"bind code citations for verify gate","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:08:18.650Z","specId":"hud.display","action":"update","by":"agent (citation binding)","note":"bind code citations for verify gate","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:08:18.658Z","specId":"player.control.drag-move","action":"update","by":"agent (citation binding)","note":"bind code citations for verify gate","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:08:18.665Z","specId":"player.damage.invuln","action":"update","by":"agent (citation binding)","note":"bind code citations for verify gate","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:08:18.672Z","specId":"player.fire.autofire","action":"update","by":"agent (citation binding)","note":"bind code citations for verify gate","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:08:18.678Z","specId":"pooling.recycle","action":"update","by":"agent (citation binding)","note":"bind code citations for verify gate","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:08:18.685Z","specId":"shield.absorb","action":"update","by":"agent (citation binding)","note":"bind code citations for verify gate","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:08:18.693Z","specId":"state.scene-flow","action":"update","by":"agent (citation binding)","note":"bind code citations for verify gate","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:08:18.700Z","specId":"weapon.laser.focus","action":"update","by":"agent (citation binding)","note":"bind code citations for verify gate","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:08:18.706Z","specId":"weapon.pierce.railgun","action":"update","by":"agent (citation binding)","note":"bind code citations for verify gate","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:08:18.712Z","specId":"weapon.spread.pattern","action":"update","by":"agent (citation binding)","note":"bind code citations for verify gate","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:08:18.718Z","specId":"weapon.upgrade.levels","action":"update","by":"agent (citation binding)","note":"bind code citations for verify gate","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:08:18.724Z","specId":"wingman.follow-fire","action":"update","by":"agent (citation binding)","note":"bind code citations for verify gate","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:11:43.468Z","specId":"audio.bgm-variants","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:11:43.476Z","specId":"audio.sfx-and-mixing","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:11:43.484Z","specId":"bg.parallax-scroll","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:11:43.491Z","specId":"bomb.screen-clear","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:11:43.500Z","specId":"boss.phase-two","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:11:43.508Z","specId":"combo.score-bonus","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:11:43.516Z","specId":"endless.difficulty-ramp","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:11:43.525Z","specId":"enemy.drop-table","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:11:43.533Z","specId":"enemy.waves.spawn","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:11:43.539Z","specId":"equipment.loadout-ui","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:11:43.549Z","specId":"fx.explosion-particles","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:11:43.556Z","specId":"game.core.tick-loop","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:11:43.562Z","specId":"hud.display","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:11:43.568Z","specId":"player.control.drag-move","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:11:43.573Z","specId":"player.damage.invuln","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:11:43.580Z","specId":"player.fire.autofire","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:11:43.589Z","specId":"pooling.recycle","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:11:43.597Z","specId":"shield.absorb","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:11:43.605Z","specId":"state.scene-flow","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:11:43.612Z","specId":"weapon.laser.focus","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:11:43.619Z","specId":"weapon.pierce.railgun","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:11:43.625Z","specId":"weapon.spread.pattern","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:11:43.632Z","specId":"weapon.upgrade.levels","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:11:43.638Z","specId":"wingman.follow-fire","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}

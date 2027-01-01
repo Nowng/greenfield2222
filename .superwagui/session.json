@@ -1,0 +1,191 @@
+{
+  "state": "REVIEWING",
+  "ctx": {
+    "designApproved": true,
+    "specIds": [
+      "game.core.tick-loop",
+      "player.control.drag-move",
+      "player.fire.autofire",
+      "weapon.laser.focus",
+      "weapon.spread.pattern",
+      "weapon.pierce.railgun",
+      "weapon.upgrade.levels",
+      "wingman.follow-fire",
+      "equipment.loadout-ui",
+      "enemy.waves.spawn",
+      "enemy.drop-table",
+      "player.damage.invuln",
+      "boss.phase-two",
+      "bomb.screen-clear",
+      "shield.absorb",
+      "combo.score-bonus",
+      "endless.difficulty-ramp",
+      "audio.bgm-variants",
+      "audio.sfx-and-mixing",
+      "pooling.recycle",
+      "state.scene-flow",
+      "hud.display",
+      "fx.explosion-particles",
+      "bg.parallax-scroll"
+    ],
+    "tasks": [
+      {
+        "task_id": "t1-scaffold-config",
+        "title": "Project scaffold: Vite + TS + Phaser 3 config, game config, entry point",
+        "files": [
+          "package.json",
+          "tsconfig.json",
+          "vite.config.ts",
+          "index.html",
+          "src/config.ts",
+          "src/main.ts"
+        ],
+        "spec_ids": [
+          "game.core.tick-loop",
+          "state.scene-flow"
+        ],
+        "verification": "npm install succeeds; npm run build passes; scene list registered (Menu, Battle, Result) in config"
+      },
+      {
+        "task_id": "t2-core-infra",
+        "title": "Core infra: EventBus, procedural TextureFactory, AudioEngine (Web Audio synth + buses), SaveState",
+        "files": [
+          "src/core/EventBus.ts",
+          "src/core/TextureFactory.ts",
+          "src/core/AudioEngine.ts",
+          "src/core/SaveState.ts",
+          "tests/core.test.ts"
+        ],
+        "spec_ids": [
+          "audio.bgm-variants",
+          "audio.sfx-and-mixing"
+        ],
+        "verification": "vitest: EventBus pub/sub; AudioEngine synth graph creation with master/music/sfx buses and volume setters (mocked AudioContext); SaveState round-trip"
+      },
+      {
+        "task_id": "t3-pool-bullets",
+        "title": "Generic object pool + Bullet entity with player/enemy bullet kinds",
+        "files": [
+          "src/systems/BulletPool.ts",
+          "src/entities/Bullet.ts",
+          "tests/pool.test.ts"
+        ],
+        "spec_ids": [
+          "pooling.recycle",
+          "game.core.tick-loop"
+        ],
+        "verification": "vitest: Pool<T> acquire/release reuses instances with no new allocation in steady state; release returns to free list"
+      },
+      {
+        "task_id": "t4-player-weapons",
+        "title": "Player ship: drag move + tiny hitbox, autofire, 3 weapon types, upgrades, wingman",
+        "files": [
+          "src/entities/Player.ts",
+          "src/entities/Wingman.ts",
+          "src/data/weapons.ts",
+          "tests/weapons.test.ts"
+        ],
+        "spec_ids": [
+          "player.control.drag-move",
+          "player.fire.autofire",
+          "weapon.laser.focus",
+          "weapon.spread.pattern",
+          "weapon.pierce.railgun",
+          "weapon.upgrade.levels",
+          "wingman.follow-fire"
+        ],
+        "verification": "vitest: laser/spread/pierce ballistics per level (projectile count/damage), upgrade cap, wingman offset firing; drag clamp to bounds"
+      },
+      {
+        "task_id": "t5-enemies-waves",
+        "title": "Enemies, drop table, spawner, wave manager, endless difficulty ramp",
+        "files": [
+          "src/entities/Enemy.ts",
+          "src/systems/Spawner.ts",
+          "src/systems/WaveManager.ts",
+          "src/data/enemies.ts",
+          "src/data/waves.ts",
+          "tests/waves.test.ts"
+        ],
+        "spec_ids": [
+          "enemy.waves.spawn",
+          "enemy.drop-table",
+          "endless.difficulty-ramp"
+        ],
+        "verification": "vitest: wave schedule emits enemies and reports completion; drop table probabilities sum to 1; endless ramp increases spawn rate/HP monotonically"
+      },
+      {
+        "task_id": "t6-boss",
+        "title": "Boss controller: two-phase attack patterns with telegraph",
+        "files": [
+          "src/entities/Boss.ts",
+          "src/systems/BossController.ts",
+          "src/data/boss.ts",
+          "tests/boss.test.ts"
+        ],
+        "spec_ids": [
+          "boss.phase-two"
+        ],
+        "verification": "vitest: phase switches below HP threshold, both patterns emit different bullet signatures, phase change emits telegraph event"
+      },
+      {
+        "task_id": "t7-combat-power",
+        "title": "Combat systems: damage/invulnerability, shield, bomb screen-clear, combo scoring",
+        "files": [
+          "src/systems/PowerSystem.ts",
+          "src/systems/CollisionSystem.ts",
+          "tests/combat.test.ts"
+        ],
+        "spec_ids": [
+          "player.damage.invuln",
+          "bomb.screen-clear",
+          "shield.absorb",
+          "combo.score-bonus"
+        ],
+        "verification": "vitest: hit → HP loss + invuln window; shield absorbs before HP; bomb clears bullets + damages enemies; combo multiplier grows and resets on timeout"
+      },
+      {
+        "task_id": "t8-scenes-hud",
+        "title": "Scenes + HUD + loadout UI + parallax background + effects + input controller",
+        "files": [
+          "src/scenes/MenuScene.ts",
+          "src/scenes/BattleScene.ts",
+          "src/scenes/ResultScene.ts",
+          "src/ui/Hud.ts",
+          "src/systems/InputController.ts",
+          "src/systems/EffectsSystem.ts",
+          "src/data/palette.ts"
+        ],
+        "spec_ids": [
+          "hud.display",
+          "equipment.loadout-ui",
+          "fx.explosion-particles",
+          "bg.parallax-scroll",
+          "state.scene-flow"
+        ],
+        "verification": "npm run build passes; scenes compile and register; HUD fields bound; pause menu with loadout + volume"
+      },
+      {
+        "task_id": "t9-integration-verify",
+        "title": "Integration: wire all systems into BattleScene, README, full verification",
+        "files": [
+          "src/scenes/BattleScene.ts",
+          "README.md",
+          "tests/integration.test.ts"
+        ],
+        "spec_ids": [
+          "game.core.tick-loop",
+          "pooling.recycle",
+          "state.scene-flow",
+          "hud.display"
+        ],
+        "verification": "npm test green; npm run build green; spwg verify passes (tests + citations + drift)"
+      }
+    ],
+    "overrides": [],
+    "reviewDone": true,
+    "testsPassed": true,
+    "citationsPassed": true,
+    "driftPassed": true
+  }
+}
