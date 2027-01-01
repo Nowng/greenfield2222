@@ -109,6 +109,18 @@ review:
     by: agent (citation rebinding)
     action: edit
     note: align citations with scan facts (drift gate)
+  - at: 2027-01-01
+    by: agent (citation rebinding)
+    action: link
+    note: rebound 15 citation(s) to fact-aligned ranges after re-review fixes
+      (cd66bee)
+  - at: 2027-01-01
+    by: agent (citation rebinding)
+    action: edit
+    note: align citations with scan facts (drift gate)
+  - at: 2027-01-01
+    by: agent
+    action: edit
 ---
 
 WHEN bullets, enemies, or pickups are no longer needed THEN they shall be returned to their object pool and reused for future spawns, so that steady-state gameplay performs no per-frame sprite instantiation.

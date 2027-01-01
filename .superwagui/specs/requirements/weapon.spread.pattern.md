@@ -39,6 +39,18 @@ review:
     by: agent (citation rebinding)
     action: edit
     note: align citations with scan facts (drift gate)
+  - at: 2027-01-01
+    by: agent (citation rebinding)
+    action: link
+    note: rebound 1 citation(s) to fact-aligned ranges after re-review fixes
+      (cd66bee)
+  - at: 2027-01-01
+    by: agent (citation rebinding)
+    action: edit
+    note: align citations with scan facts (drift gate)
+  - at: 2027-01-01
+    by: agent
+    action: edit
 ---
 
 WHEN the equipped main weapon is the spread shot THEN it shall fire a fan of pellets whose count grows with weapon level, covering a wide arc at moderate per-pellet damage.

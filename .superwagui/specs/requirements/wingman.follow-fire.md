@@ -29,8 +29,8 @@ sources:
     digest: sha256:a6dec7ec727902b52e587f10f69aa02bcde277d031bbd374a73c7bdee14a9003
     certainty: static
   - path: src/scenes/BattleScene.ts
-    startLine: 260
-    endLine: 269
+    startLine: 284
+    endLine: 293
     digest: sha256:aaf7da0d5bf73146a38221c7c4982796ba21b003a074d1f95cddd67a4e953240
     certainty: static
 edges: []
@@ -59,6 +59,18 @@ review:
     by: agent (citation rebinding)
     action: edit
     note: align citations with scan facts (drift gate)
+  - at: 2027-01-01
+    by: agent (citation rebinding)
+    action: link
+    note: rebound 5 citation(s) to fact-aligned ranges after re-review fixes
+      (cd66bee)
+  - at: 2027-01-01
+    by: agent (citation rebinding)
+    action: edit
+    note: align citations with scan facts (drift gate)
+  - at: 2027-01-01
+    by: agent
+    action: edit
 ---
 
 WHEN a wingman is equipped THEN it shall follow the player ship at a fixed offset and automatically fire its own projectiles at the wingman's fire rate.

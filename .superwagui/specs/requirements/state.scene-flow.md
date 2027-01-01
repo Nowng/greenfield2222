@@ -24,8 +24,8 @@ sources:
     digest: sha256:819198a77cefa2f34bc41f4ed09eb26decb5406815030c8c4952fdbb76cd0313
     certainty: static
   - path: src/scenes/BattleScene.ts
-    startLine: 632
-    endLine: 645
+    startLine: 665
+    endLine: 678
     digest: sha256:4ede6f8e1b25cf6049bce4e6a0dd4230b7fee3a0a82b3afce34a60e98e61b04b
     certainty: static
 edges: []
@@ -54,6 +54,18 @@ review:
     by: agent (citation rebinding)
     action: edit
     note: align citations with scan facts (drift gate)
+  - at: 2027-01-01
+    by: agent (citation rebinding)
+    action: link
+    note: rebound 4 citation(s) to fact-aligned ranges after re-review fixes
+      (cd66bee)
+  - at: 2027-01-01
+    by: agent (citation rebinding)
+    action: edit
+    note: align citations with scan facts (drift gate)
+  - at: 2027-01-01
+    by: agent
+    action: edit
 ---
 
 WHEN the player selects a mode THEN the game shall transition menu → battle → result, and from the result screen shall allow retry or return to menu, with battle scene carrying the level/endless mode flag.

@@ -64,6 +64,18 @@ review:
     by: agent (citation rebinding)
     action: edit
     note: align citations with scan facts (drift gate)
+  - at: 2027-01-01
+    by: agent (citation rebinding)
+    action: link
+    note: rebound 6 citation(s) to fact-aligned ranges after re-review fixes
+      (cd66bee)
+  - at: 2027-01-01
+    by: agent (citation rebinding)
+    action: edit
+    note: align citations with scan facts (drift gate)
+  - at: 2027-01-01
+    by: agent
+    action: edit
 ---
 
 WHEN a game event occurs (shoot, explosion, pickup, shield hit, upgrade, warning, boss skill) THEN the audio engine shall synthesize and play the corresponding sound effect through the master/music/sfx mixing buses.

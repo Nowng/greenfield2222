@@ -70,3 +70,27 @@
 {"at":"2027-01-01T08:11:43.625Z","specId":"weapon.spread.pattern","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}
 {"at":"2027-01-01T08:11:43.632Z","specId":"weapon.upgrade.levels","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}
 {"at":"2027-01-01T08:11:43.638Z","specId":"wingman.follow-fire","action":"update","by":"agent (citation rebinding)","note":"align citations with scan facts (drift gate)","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:57:19.475Z","specId":"player.damage.invuln","action":"update","by":"agent","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:58:15.243Z","specId":"audio.bgm-variants","action":"update","by":"agent","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:58:15.255Z","specId":"audio.sfx-and-mixing","action":"update","by":"agent","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:58:15.266Z","specId":"bg.parallax-scroll","action":"update","by":"agent","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:58:15.277Z","specId":"bomb.screen-clear","action":"update","by":"agent","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:58:15.287Z","specId":"boss.phase-two","action":"update","by":"agent","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:58:15.296Z","specId":"combo.score-bonus","action":"update","by":"agent","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:58:15.303Z","specId":"endless.difficulty-ramp","action":"update","by":"agent","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:58:15.311Z","specId":"enemy.drop-table","action":"update","by":"agent","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:58:15.320Z","specId":"enemy.waves.spawn","action":"update","by":"agent","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:58:15.328Z","specId":"equipment.loadout-ui","action":"update","by":"agent","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:58:15.334Z","specId":"fx.explosion-particles","action":"update","by":"agent","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:58:15.340Z","specId":"game.core.tick-loop","action":"update","by":"agent","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:58:15.346Z","specId":"hud.display","action":"update","by":"agent","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:58:15.355Z","specId":"player.control.drag-move","action":"update","by":"agent","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:58:15.364Z","specId":"player.fire.autofire","action":"update","by":"agent","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:58:15.373Z","specId":"pooling.recycle","action":"update","by":"agent","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:58:15.380Z","specId":"shield.absorb","action":"update","by":"agent","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:58:15.387Z","specId":"state.scene-flow","action":"update","by":"agent","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:58:15.394Z","specId":"weapon.laser.focus","action":"update","by":"agent","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:58:15.401Z","specId":"weapon.pierce.railgun","action":"update","by":"agent","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:58:15.408Z","specId":"weapon.spread.pattern","action":"update","by":"agent","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:58:15.415Z","specId":"weapon.upgrade.levels","action":"update","by":"agent","from":"generated","to":"generated"}
+{"at":"2027-01-01T08:58:15.421Z","specId":"wingman.follow-fire","action":"update","by":"agent","from":"generated","to":"generated"}

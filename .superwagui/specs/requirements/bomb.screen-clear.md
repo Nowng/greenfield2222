@@ -9,8 +9,8 @@ confidence: 0.9
 title: Bomb clears bullets and damages enemies
 sources:
   - path: src/scenes/BattleScene.ts
-    startLine: 649
-    endLine: 672
+    startLine: 682
+    endLine: 705
     digest: sha256:80621fc64465c5a956df91d87c5aa81c4fc4b0047d2540525c8aa82cd0a5745b
     certainty: static
   - path: src/systems/PowerSystem.ts
@@ -44,6 +44,18 @@ review:
     by: agent (citation rebinding)
     action: edit
     note: align citations with scan facts (drift gate)
+  - at: 2027-01-01
+    by: agent (citation rebinding)
+    action: link
+    note: rebound 2 citation(s) to fact-aligned ranges after re-review fixes
+      (cd66bee)
+  - at: 2027-01-01
+    by: agent (citation rebinding)
+    action: edit
+    note: align citations with scan facts (drift gate)
+  - at: 2027-01-01
+    by: agent
+    action: edit
 ---
 
 WHEN the player activates a bomb (key or button) THEN all enemy bullets on screen shall be cleared and all on-screen enemies shall take heavy damage, with a full-screen visual effect.
