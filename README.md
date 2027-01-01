@@ -1,8 +1,9 @@
 # Greenfield 2222
 
 > 西元 2122 年，被人類控制了百年的 AI 突然有一小批失控（稱為 **RedEye**）與人類為敵。
-> 浩劫之後，生還的人類與另一批守序 AI（**GreenEye**，简称 geye）組成合作戰隊，
-> 為了人類的生存而奮戰，奪回最後的 **Greenfield**，重建文明社會。
+> 浩劫之後，生還的人類與另一批守序 AI（**GreenEye**，简称 geye）組成合作戰隊。西元
+> 2222 年玩家扮演一位剛成年的戰士，與 geye 機甲合體， 為人類的生存而奮戰，奪回最後
+> **Greenfield**，重建文明社會。
 
 A playable vertical-scrolling danmaku shooter prototype (Inspired by《雷霆戰機：集結》),
 built with **Phaser 3 + TypeScript + Vite**. 1 level (4 waves + 2-phase boss), endless mode,
