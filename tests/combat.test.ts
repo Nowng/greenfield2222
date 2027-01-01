@@ -232,14 +232,47 @@ describe('collision system', () => {
     expect(hits1).toHaveLength(2); // both enemies hit in the same frame
     // Detector is PURE: it never mutates the bullet's pierce budget.
     expect(b.pierceLeft).toBe(2);
-    // The scene spends the budget after damage resolution: 2 hits vs
-    // pierceLeft 2 -> exhausted -> the bullet is consumed this frame.
+    // The scene's consumer contract: pierceLeft P buys P pierces PLUS one
+    // final hit, so a bullet is consumed only when this frame's hits EXCEED
+    // the budget measured before subtraction. 2 hits vs P=2 do NOT exhaust
+    // it — the bullet keeps its final hit for the next contact.
     const taken = hits1.filter((h) => h.bullet === b).length;
+    expect(taken > b.pierceLeft).toBe(false); // survives: 2 hits <= P 2
     b.pierceLeft = Math.max(0, b.pierceLeft - taken);
     expect(b.pierceLeft).toBe(0);
-    bulletPool.despawn(b);
+
+    // Frame 2: the surviving bullet still gets exactly its final hit.
+    enemyPool.despawn(e1);
+    enemyPool.despawn(e2);
+    const e3 = enemyPool.spawn({ kind: 'drone', x: 100, y: 100 });
     const hits2 = findBulletEnemyHits(bulletPool.list, enemyPool.list);
-    expect(hits2).toHaveLength(0);
+    expect(hits2).toHaveLength(1); // budget = 0 + 1
+    const taken2 = hits2.filter((h) => h.bullet === b).length;
+    expect(taken2 > b.pierceLeft).toBe(true); // 1 hit > P 0 -> consumed
+    b.pierceLeft = Math.max(0, b.pierceLeft - taken2);
+    bulletPool.despawn(b);
+    expect(findBulletEnemyHits(bulletPool.list, enemyPool.list)).toHaveLength(0);
+    expect(e3.active).toBe(true); // the detector never despawns; the scene decides
+  });
+
+  it('pierce bullet spends its full P+1 lifetime across frames', () => {
+    const bulletPool = new BulletPool();
+    const enemyPool = new EnemyPool();
+    const b = bulletPool.spawn({
+      kind: 'player', x: 100, y: 100, vx: 0, vy: 0, damage: 1, radius: 4, visual: 'rail', pierceLeft: 2,
+    });
+    // One overlapping enemy per "frame"; apply the scene's consumer rule
+    // (consume when hits > pierceLeft, pre-subtraction) after each frame.
+    for (let frame = 0; frame < 3; frame++) {
+      const e = enemyPool.spawn({ kind: 'drone', x: 100, y: 100 });
+      const hits = findBulletEnemyHits(bulletPool.list, enemyPool.list)
+        .filter((h) => h.bullet === b);
+      expect(hits).toHaveLength(1);
+      expect(hits.length > b.pierceLeft).toBe(frame === 2); // only the 3rd hit consumes
+      b.pierceLeft = Math.max(0, b.pierceLeft - hits.length);
+      enemyPool.despawn(e);
+    }
+    expect(b.pierceLeft).toBe(0);
   });
 
   it('non-pierce bullet hits at most one enemy per frame', () => {

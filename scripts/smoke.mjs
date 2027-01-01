@@ -1,7 +1,9 @@
 /**
  * Headless smoke test — boots the built game in system Chromium via CDP,
  * plays through menu → battle (real click on START), fires a bomb, pauses,
- * summons the boss, and captures screenshots + console/exception logs.
+ * summons the boss, switches to endless, then quits to the menu mid-fight
+ * and restarts (scene-transition hygiene), capturing screenshots +
+ * console/exception logs throughout.
  *
  * Usage: node scripts/smoke.mjs [baseUrl]
  * Requires: chromium on PATH, `vite preview` (or any static server) running.
@@ -130,8 +132,8 @@ const diag = await evaluate(`(() => {
   const bs = game.scene.getScene('BattleScene');
   return {
     score: bs.score, hp: bs.player?.hp, wave: bs.waveLabel?.(),
-    bullets: bs.bulletPool?.activeCount, enemies: bs.enemyPool?.activeCount,
-    pickups: bs.pickupPool?.activeCount, mode: bs.mode, paused: bs.paused,
+    bullets: bs.bulletPool?.list.length, enemies: bs.enemyPool?.list.length,
+    pickups: bs.pickupPool?.list.length, mode: bs.mode, paused: bs.paused,
   };
 })()`);
 console.log('battle diag:', JSON.stringify(diag));
@@ -175,12 +177,42 @@ await sleep(3500);
 await shot('07-endless');
 const endlessDiag = await evaluate(`(() => {
   const bs = game.scene.getScene('BattleScene');
-  return { mode: bs.mode, wave: bs.waveLabel?.(), enemies: bs.enemyPool?.activeCount, bullets: bs.bulletPool?.activeCount };
+  return { mode: bs.mode, wave: bs.waveLabel?.(), enemies: bs.enemyPool?.list.length, bullets: bs.bulletPool?.list.length };
 })()`);
 console.log('endless diag:', JSON.stringify(endlessDiag));
 
+// --- 8. Scene-transition hygiene (re-review finding #2): the endless run
+// still holds ACTIVE pooled entities; quitting to the menu mid-fight must
+// tear everything down cleanly (Phaser's DisplayList destroys the sprites,
+// the scene nulls its dangling refs) and a fresh run must come up clean. ---
+const preQuit = await evaluate(`(() => {
+  const bs = game.scene.getScene('BattleScene');
+  return { enemies: bs.enemyPool.list.length, bullets: bs.bulletPool.list.length, pickups: bs.pickupPool.list.length };
+})()`);
+console.log('entities active at quit:', JSON.stringify(preQuit));
+await evaluate(`game.scene.start('MenuScene'); 'ok'`);
+await sleep(700);
+const menuActive = await evaluate(`game.scene.isActive('MenuScene')`);
+await clickGame(270, 868); // ▶ 出擊 START again
+await sleep(600);
+let inBattle2 = await evaluate(`game.scene.isActive('BattleScene')`);
+if (!inBattle2) {
+  console.log('click missed START (2nd) — falling back to direct scene start');
+  await evaluate(`game.scene.stop('MenuScene'); game.scene.start('BattleScene', { mode: 'level', loadout: { weapon: 'laser', armor: 'basic', subWeapon: 'missile', wingman: 'twin' } }); 'ok'`);
+  await sleep(600);
+  inBattle2 = await evaluate(`game.scene.isActive('BattleScene')`);
+}
+await sleep(3000); // fresh run accumulates entities again
+const freshDiag = await evaluate(`(() => {
+  const bs = game.scene.getScene('BattleScene');
+  return { mode: bs.mode, score: bs.score, elapsed: Math.round(bs.elapsed), enemies: bs.enemyPool.list.length,
+           shipVisible: !!bs.ship && bs.ship.visible };
+})()`);
+console.log('fresh-run diag:', JSON.stringify(freshDiag));
+await shot('08-restart');
+
 console.log(JSON.stringify({ exceptions, consoleErrors: consoleErrors.slice(0, 10) }, null, 2));
-const ok = inBattle && bossSpawned && exceptions.length === 0;
+const ok = inBattle && bossSpawned && menuActive && inBattle2 && exceptions.length === 0;
 console.log(ok ? 'SMOKE OK' : 'SMOKE FAILED');
 ws.close();
 chrome.kill();

@@ -18,7 +18,7 @@ import { GAME_WIDTH as W, GAME_HEIGHT as H, SCENE_KEY } from '../config';
 import { installAllTextures } from '../core/TextureFactory';
 import { audio } from '../core/AudioEngine';
 import { saveState } from '../core/SaveState';
-import { Player } from '../entities/Player';
+import { Player, INVULN_SECONDS } from '../entities/Player';
 import { Wingman } from '../entities/Wingman';
 import type { Bullet, BulletVisual } from '../entities/Bullet';
 import type { Enemy, EnemySpawnOpts } from '../entities/Enemy';
@@ -126,9 +126,28 @@ export default class BattleScene extends Phaser.Scene {
     this.waveManager = this.mode === 'level' ? new WaveManager(LEVEL_1_WAVES) : undefined;
     this.wingmen = [];
     this.wingmanSprites = [];
+    // Same dangling-ref hygiene as the SHUTDOWN handler: on this path the
+    // sprites are already gone, so only null the refs (never re-destroy).
+    this.releaseEntitySprites();
     this.bulletPool.clear();
     this.enemyPool.clear();
     this.pickupPool.clear();
+  }
+
+  /**
+   * Detach pooled entities from their sprites without destroying anything.
+   *
+   * Phaser's DisplayList.shutdown() destroys every display-list child when
+   * the scene stops or restarts, and GameObject.destroy() is idempotent —
+   * but Pool.release()/entity.reset() never touch the .sprite field, so the
+   * free lists would otherwise hold references to dead sprites for the
+   * lifetime of the page. Nulling the refs keeps GC honest; the actual
+   * destruction is Phaser's job.
+   */
+  private releaseEntitySprites(): void {
+    for (const b of this.bulletPool.list) b.sprite = null;
+    for (const e of this.enemyPool.list) e.sprite = null;
+    for (const p of this.pickupPool.list) p.sprite = null;
   }
 
   create(): void {
@@ -187,6 +206,10 @@ export default class BattleScene extends Phaser.Scene {
     );
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      // Phaser's DisplayList already destroyed every sprite by now (its own
+      // SHUTDOWN listener, registered at boot, runs first); detach the pooled
+      // entities' dangling .sprite refs so the free lists retain nothing.
+      this.releaseEntitySprites();
       this.bg.destroy();
       this.fx.destroy();
       this.hud.destroy();
@@ -242,7 +265,8 @@ export default class BattleScene extends Phaser.Scene {
 
   private syncPlayerRig(time: number): void {
     this.ship.setPosition(this.player.x, this.player.y);
-    const blinking = this.elapsed - this.lastHitAt < 1.0;
+    // Same window Player.takeDamage uses for i-frames (shared constant).
+    const blinking = this.elapsed - this.lastHitAt < INVULN_SECONDS;
     this.ship.setAlpha(blinking && Math.floor(time / 80) % 2 === 0 ? 0.35 : 1);
     this.shieldRing.setPosition(this.player.x, this.player.y);
     this.shieldRing.setAlpha(this.player.shield > 0 ? 0.45 + 0.2 * Math.sin(this.elapsed * 6) : 0);
@@ -475,8 +499,13 @@ export default class BattleScene extends Phaser.Scene {
       hitsByBullet.set(bullet, (hitsByBullet.get(bullet) ?? 0) + 1);
     }
     for (const [b, hits] of hitsByBullet) {
+      // pierceLeft P buys P pierces PLUS one final hit (the detector's
+      // budget is P+1). Consume only when this frame's hits EXCEED the
+      // budget measured before subtraction — despawning as soon as
+      // pierceLeft hits 0 would kill a P-pierce bullet one enemy short
+      // whenever its hits land across multiple frames.
+      if (hits > b.pierceLeft) consumed.add(b);
       b.pierceLeft = Math.max(0, b.pierceLeft - hits);
-      if (b.pierceLeft <= 0) consumed.add(b);
     }
     for (const b of consumed) this.despawnBullet(b);
 
@@ -594,6 +623,10 @@ export default class BattleScene extends Phaser.Scene {
     // 0, but the chained blasts below fire up to a second later.
     const bx = boss.x;
     const by = boss.y;
+    // Uses the CURRENT multiplier without registerKill() on purpose: the
+    // boss is the stage's final kill — feeding it to the combo counter
+    // would raise the multiplier for a kill that ends the run. The
+    // multiplier earned by the boss's minions stands.
     this.score += scoreForKill(ENEMIES.boss.score, this.combo.multiplier);
     audio.playSfx('explode');
     audio.playSfx('bossSkill');

@@ -20,7 +20,7 @@ npm install
 npm run dev        # 開發模式 → http://localhost:5173
 npm run build      #  production build → dist/（tsc --noEmit + vite build）
 npx vite preview   #  預覽 production build → http://localhost:4173
-npm test           #  79 個單元測試（vitest，node 環境、無 DOM 依賴）
+npm test           #  80 個單元測試（vitest，node 環境、無 DOM 依賴）
 node scripts/smoke.mjs   # 無頭 Chromium CDP 冒煙測試（需系統 chromium + vite preview 已啟動）
 ```
 
@@ -79,10 +79,10 @@ No asset downloads, no API keys — the whole game boots from code-generated tex
 
 **技術架構**
 - 物件池：Bullet / Enemy / Pickup 三池，場景層只做 sprite 綁定，避免 GC 抖動
-- 純邏輯與渲染分離：entities/systems 多為無 Phaser 依賴的純 TS 類別 → 79 個測試在 node 直接跑
+- 純邏輯與渲染分離：entities/systems 多為無 Phaser 依賴的純 TS 類別 → 80 個測試在 node 直接跑
 - 資料驅動：WEAPONS / ARMORS / SUB_WEAPONS / WINGMEN / ENEMIES / LEVEL_1_WAVES 皆為可擴充資料結構
 - 狀態機：Menu → Battle → Result（→ Menu / Retry），SaveState + EventBus
-- 驗證：tsc 零錯誤、vitest 79/79、vite build OK、CDP 冒煙測試零 exception（真實點擊 START → 戰鬥 → 炸彈 → 暫停 → Boss Phase2 → 無盡）
+- 驗證：tsc 零錯誤、vitest 80/80、vite build OK、CDP 冒煙測試零 exception（真實點擊 START → 戰鬥 → 炸彈 → 暫停 → Boss Phase2 → 無盡 → 中途退出 → 重開）
 
 ## 專案結構
 
@@ -98,7 +98,7 @@ src/
   ui/Hud.ts             # HUD + 暫停面板 + 行動版按鈕
   scenes/               # MenuScene / BattleScene / ResultScene
 scripts/smoke.mjs       # 無頭 Chromium CDP 冒煙測試 + 截圖
-tests/                  # core / weapons / pool / combat / enemies（79 tests）
+tests/                  # core / weapons / pool / combat / enemies（80 tests）
 screenshots/            # 冒煙測試產出（01-menu … 07-endless）
 ```
 
@@ -108,7 +108,7 @@ screenshots/            # 冒煙測試產出（01-menu … 07-endless）
    權衡：美術是 placeholder 級別，但換來零資產依賴、確定性建置、風格統一（霓虹幾何）。
 2. **純邏輯 / Phaser 層分離**：彈道計算（Ballistics）、碰撞（CollisionSystem）、波次（WaveManager）、
    Boss 攻击表（BossController）都是無 Phaser import 的純類別，场景只做 orchestration。
-   这让 79 個測試不需要 DOM/Canvas，回归成本低。
+   这让 80 個測試不需要 DOM/Canvas，回归成本低。
 3. **物件池 + sprite 再綁定**：池物件自帶 sprite reference，spawn 時綁 texture、despawn 時 hide。
    数百發子彈零实例化开销。
 4. **判定半徑分离**：玩家 5px（彈幕公平性）、敵機 14–64px、敵彈 5px、拾取 34px——

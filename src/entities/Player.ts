@@ -35,7 +35,8 @@ export interface DamageResult {
 }
 
 /** Seconds of invulnerability after a landed hit. */
-const INVULN_SECONDS = 1.0;
+/** Invulnerability window after taking a hit (seconds). Shared with BattleScene's blink sync. */
+export const INVULN_SECONDS = 1.0;
 /** Exponential smoothing rate for drag-follow (1/s). */
 const FOLLOW_RATE = 14;
 /** Minimum distance from field edges (half-ship). */
